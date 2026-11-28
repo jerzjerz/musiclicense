@@ -2,12 +2,17 @@
 # This PC has no poppler/pdftoppm and no Python, but Windows 10/11 ships a PDF
 # renderer in WinRT -- reachable from PowerShell via the WinRT projection.
 #
-# usage: pdfrender.ps1 -Pdf <file.pdf> -OutDir <dir> [-Width 1600] [-Pages "1,2"]
+# usage: pdfrender.ps1 -Pdf <file.pdf> -OutDir <dir> [-Width 1600] [-Pages "1,2"] [-Password <pw>]
+#
+# -Password opens an encrypted PDF (e.g. RC4 /Filter /Standard). Rendering the
+# pages is effectively decryption; rebuild a clean PDF with img2pdf.ps1 if needed.
+# Never hard-code a password here -- pass it on the command line.
 
 param([Parameter(Mandatory=$true)][string]$Pdf,
       [Parameter(Mandatory=$true)][string]$OutDir,
       [int]$Width = 1600,
-      [string]$Pages = '')
+      [string]$Pages = '',
+      [string]$Password = '')
 $ErrorActionPreference = 'Stop'
 
 Add-Type -AssemblyName System.Runtime.WindowsRuntime
@@ -42,7 +47,8 @@ if (-not (Test-Path -LiteralPath $OutDir)) { New-Item -ItemType Directory -Path 
 $OutDir = (Resolve-Path -LiteralPath $OutDir).Path
 
 $srcFile = Await ([Windows.Storage.StorageFile]::GetFileFromPathAsync($Pdf))    ([Windows.Storage.StorageFile])
-$doc     = Await ([Windows.Data.Pdf.PdfDocument]::LoadFromFileAsync($srcFile))  ([Windows.Data.Pdf.PdfDocument])
+$loadOp  = if ($Password) { [Windows.Data.Pdf.PdfDocument]::LoadFromFileAsync($srcFile, $Password) } else { [Windows.Data.Pdf.PdfDocument]::LoadFromFileAsync($srcFile) }
+$doc     = Await $loadOp ([Windows.Data.Pdf.PdfDocument])
 $folder  = Await ([Windows.Storage.StorageFolder]::GetFolderFromPathAsync($OutDir)) ([Windows.Storage.StorageFolder])
 
 $base = [System.IO.Path]::GetFileNameWithoutExtension($Pdf)
