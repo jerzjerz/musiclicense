@@ -412,6 +412,13 @@ NetEase Cloud Music을 위한 **아티스트 발굴·평가·라이선스 인텔
 - **범위 밖**: 아티팩트 URL · 레퍼런스 이미지 · 곡 오디오는 레포에 넣지 않음(외부 저작물 · 미공개 음원).
 - 출처: 사용자 요청(2026-11-28).
 
+### #031 (2026-12-01) — **제작사 기획안의 언어판(EN)은 #029 파이프라인으로 통째로 재조판한다** — 첫 적용 Achilles 《24hours》 M/V Concept 1125 영문판
+- **맥락**: 사용자 지시 "영어버전으로 만들어줘". 대상은 Achilles의 `[Achilles] JOSHUA 24hours M_V Concept1125.pdf`(한국어 35쪽, Keynote 출력). 글꼴이 Identity-H 서브셋이라 `tools/pdftext.ps1`로는 글자가 안 나옴(`?`만) → 쪽별 렌더(`tools/pdfrender.ps1`)를 눈으로 읽어 옮김. 같은 폴더에 **1127본(46쪽, 234MB)** 이 더 최신으로 있으나 사용자가 지정한 1125본만 작업함.
+- **결정**: ① `tools/pdfimages.ps1`로 이미지 187장 + 배치 좌표(`placements.tsv`)를 뽑고, 이미지는 좌표 그대로 복원 · 텍스트 · 곡 구조 타임라인 · `VIDEO`/`LIP` 칩 · 박스는 HTML/CSS로 다시 그려 Edge로 PDF를 뽑음. 빌드 스크립트가 `<!--IMG:n-->`(이미지)과 `<!--TL:변형:활성구간:라벨-->`(타임라인) 지시어를 전개하므로 **다른 언어판(CN 등)은 텍스트만 바꾸면 됨**. ② 번역 기준: 아티스트 표기 `JOSHUA`, 제작사 용어 유지(metaphor device (the wind) · liminal space · BAR · memory sequence · `LIP`), 가사 쪽은 영어 가사만(한국어 대역 삭제), 원본 오타 `STORYBORAD`→`STORYBOARD`, 표지 가운데 `261125 · EN`. 애니매틱 프레임에 박힌 한글 자막은 이미지 하단 띠를 잘라내고 영문 띠로 대체. ③ 정본 · 산출은 **레포 밖** `Desktop\24 hours MV\_source\concept-deck-en\`(`concept-deck_EN.src.html` + `build.ps1` + `placements.tsv` + `img/` + `_README.md`) → `24 hours MV\[Achilles] JOSHUA 24hours M_V Concept1125_EN (Latest 2026-12-01).pdf`(35쪽).
+- **교훈**: 영문은 한국어보다 길어서 캡션마다 `width`를 주지 않으면 옆 캡션과 겹침(13 · 18 · 21 · 24쪽에서 실측) — 재조판 때는 모든 캡션에 칸 너비를 먼저 박는다. `[BAR]` 같은 라벨 뒤 줄바꿈은 `padding-left` + 음수 `text-indent`(hanging indent)로 맞춘다. PowerShell `Get-Item`은 경로의 `[ ]`를 와일드카드로 읽어 `[Achilles] …` 파일을 못 찾음 → `-LiteralPath`.
+- **범위 밖**: 1127본 영문판(새 쪽 11장)은 요청 시 같은 파이프라인으로. 레퍼런스 스틸은 외부 저작물이라 커밋 금지.
+- 출처: 사용자 요청(2026-12-01).
+
 ## 현재 상태 & 다음 세션 이어가기
 > **다음 세션은 이 섹션부터 읽으면 바로 이어갈 수 있다.** (최종 갱신: **2026-10-15**)
 
