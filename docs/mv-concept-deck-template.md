@@ -32,4 +32,5 @@ Achilles 원본엔 컨셉 사이에 **「기존 드라마타이즈 형식의 한
 - HTML 1장 = 1페이지(`@page 1920px 1080px`) → Edge headless `--print-to-pdf`. 스크립트 예: LIGHTS `_source/concept-deck/build_concept.ps1 -Tag MMDD`.
 - 영상에서 프레임이 필요하면 ffmpeg 없이 **Media Foundation SourceReader(C# Add-Type)** 로 1초 간격 추출 → 자막·진행바가 박힌 프레임은 16:9로 안쪽 크롭(예: 1280×720 → (106,48) 1067×600).
 - 제작사 PDF는 이미지형이므로 `tools/pdfrender.ps1`로 읽음.
+- **언어판(EN 등) 만들기**: 제작사 PDF → `tools/pdfimages.ps1`로 이미지 + 배치 좌표 추출 → 이미지는 좌표 그대로, 텍스트 · 타임라인 · 칩만 HTML로 다시 써서 Edge PDF(결정 #031). 첫 적용 24hours 1125 EN — 빌드 스크립트 `build.ps1`(이미지 · 타임라인 지시어 자동 전개)은 레포 밖 `24 hours MV/_source/concept-deck-en/`. 영문은 한국어보다 길어 **캡션마다 칸 너비를 먼저 박음**.
 - 레퍼런스 스틸은 외부 저작물이라 **레포에 커밋하지 않음**. 덱 소스·이미지는 전부 레포 밖 `materials/`.
