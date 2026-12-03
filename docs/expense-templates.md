@@ -315,6 +315,8 @@ Excel 재저장본  <sheetData/>          ← 비어 있음
 
 > **🔄 2026-12-03 새 관측 — 같은 Daily 교통비 양식인데 토큰이 바뀌었다 → 「양식 버전 단위」 설명과 들어맞는다.** 사용자가 12-03 새 정산서에서 받아온 `Daily Reimbursement_Local transportation_20261203_91.xlsx`의 토큰은 `VYqvgU…`로, 11-11본(`iB83b5…`, 10-24본과 동일)과 **다르다**. 동시에 `styles.xml`도 달라졌다 — 데이터 열 xf 1~6에 `wrapText` 추가 · 텍스트 xf 1개 추가(xf 7) · 헤더 xf가 7~12→8~13으로 밀림. 헤더 6개·열 폭·`workbook.xml`·`sharedStrings.xml`·`[Content_Types].xml`은 동일. 즉 **서버 쪽 양식이 한 번 개정됐고 토큰이 같이 바뀐 것**으로 읽힌다 — 10-08=10-23=10-24=11-11(토큰 유지) 관측과 모순되지 않는다. 운영 규칙은 그대로: **받아온 원본을 `_blank/`에 두고 거기서 뽑는다**, 옛 토큰으로 채운 파일은 휴지통. `tools/xlsx-addrows.ps1`의 `s="{열번호}"` 가정은 개정본에서도 맞았다(xf 1~6 = numFmt 49, 데이터 셀 s=1~6으로 주입해 16행 생성 확인).
 
+> **🔄 2026-12-03 (같은 날 저녁) 보강 — 세 Daily 양식이 한꺼번에 개정됐다, 그리고 토큰은 정산서가 아니라 양식 버전을 따른다.** 사용자가 12월 정산서에서 받아온 3종의 토큰: `Daily Reimbursement_Entertainment_20261203_75` = `nCOzDv…`(10-15 봉인본 `gRUhVV…`과 다름) · `…_Local transportation_20261203_48` = `VYqvgU…`(**같은 날 11월 정산서에서 받은 `_91`과 동일**) · `…_Others_20261203_71` = `LhqeYz…`(11-11본 `yr0EdC…`과 다름). 세 파일 모두 `styles.xml`이 같은 식으로 바뀌었다(데이터 열 xf에 `wrapText`, 텍스트 xf 1개 추가, 헤더 xf 한 칸 밀림). 열 구성·헤더 문구는 전부 그대로. 결론: **(1) 토큰 = 양식 버전 단위**(다른 정산서 `_91`·`_48`이 같은 토큰) · **(2) `expenses/_templates/*_BLANK.xlsx` 봉인본 3종(Entertainment `gRUhVV…`·Local transportation `iB83b5…`·Others `yr0EdC…`)은 전부 구버전** — 쓰지 않고, 매달 정산서에서 받아온 원본을 `_blank/`에 두고 뽑는다(D-규칙 그대로). 구버전 토큰 파일이 서버에서 튕기는지는 미검증 — `Daily 202611` 접대비 파일(`gRUhVV…`)의 업로드가 첫 판별 기회다.
+
 > ⚠️ **검증 방법 주의 (2026-10-23 실측)** — PowerShell 5.1(.NET Framework)의 `ZipArchiveEntry`에는 **`Crc32` 속성이 없다.** `$e.Crc32 -eq $m.Crc32`는 `$null -eq $null`로 **항상 참**이 돼 "파트 동일"이 길이 비교로 전락한다(토큰이 24자로 길이가 같아 다른 토큰도 "동일"로 찍혔다). 파트 비교는 **스트림을 읽어 MD5**로 한다.
 
 ---
